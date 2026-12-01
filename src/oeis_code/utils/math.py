@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Enrique Pérez Herrero
 
-"""Number-theory helpers: a trial-division primality test and Fibonacci numbers."""
+"""Number theory helpers: trial-division primality and Fibonacci."""
 
 import math
 

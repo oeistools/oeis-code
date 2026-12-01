@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Enrique Pérez Herrero
 
-"""Sequence modules; importing this package registers every sequence in it."""
+"""Sequence modules; importing the package registers each sequence."""
 
 import importlib
 import pkgutil

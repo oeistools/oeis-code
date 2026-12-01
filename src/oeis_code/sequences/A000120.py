@@ -17,7 +17,7 @@ from ..registry import register
 @register("A000120")
 @lru_cache(maxsize=128)
 def sequence(n: int, backend: Literal["python", "pari"] = "python") -> int:
-    """Get the n-th term of the 1's-counting sequence (Hamming weight of n)."""
+    """Return the n-th term: how many 1's n has in binary."""
     if backend == "pari" and pari_backend.AVAILABLE:
         return int(pari_backend.pari(f"norml2(binary({n}))"))
 

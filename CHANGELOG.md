@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The README shows five badges (PyPI, CI, Python, licence,
+  documentation), and its licence link works on PyPI.
+- The code keeps to 79 characters per line and 72 in comments and
+  docstrings (ruff `line-length = 79`, `max-doc-length = 72`). Nothing
+  changes for users.
 - Docs: add the missing javascripts/mathjax.js, the logo as theme.icon.logo and a real favicon (assets/favicon.svg), no Google Fonts (font: false) and no polyfill.io.
 
 ## [0.1.0] - 2026-04-28

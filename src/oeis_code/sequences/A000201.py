@@ -2,7 +2,7 @@
 # Copyright (c) 2026 Enrique Pérez Herrero
 
 """
-A000201 - Lower Wythoff sequence: floor(n*phi), where phi = (1 + sqrt(5))/2.
+A000201 - Lower Wythoff sequence: floor(n*phi), phi = (1+sqrt(5))/2.
 
 https://oeis.org/A000201
 """

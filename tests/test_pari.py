@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Enrique Pérez Herrero
 
-"""Tests for the PARI/GP backend, its fallback and backend="auto" selection."""
+"""Tests for the PARI/GP backend, its fallback and backend="auto"."""
 
 import pytest
 
@@ -26,12 +26,15 @@ def test_pari_not_available_fallback():
     assert get("A000045", 10, backend="auto") == 55
 
     # Explicitly asking for pari should raise ImportError
-    with pytest.raises(ImportError, match="The PARI/GP backend is not available"):
+    with pytest.raises(
+        ImportError, match="The PARI/GP backend is not available"
+    ):
         pari_backend.fibonacci(10)
 
 
 @pytest.mark.skipif(
-    not pari_backend.AVAILABLE, reason="PARI is NOT available, skipping backend tests"
+    not pari_backend.AVAILABLE,
+    reason="PARI is NOT available, skipping backend tests",
 )
 def test_pari_available_functionality():
     """Test backend functionality when PARI/GP IS available."""
@@ -50,7 +53,7 @@ def test_pari_available_functionality():
 
 
 def test_pari_auto_backend():
-    """Test that backend='auto' always works regardless of PARI availability."""
+    """backend='auto' works whether or not PARI is available."""
     # This should work in both cases
     assert get("A000045", 10, backend="auto") == 55
     assert get("A000040", 5, backend="auto") == 11

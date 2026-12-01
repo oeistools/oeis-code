@@ -86,12 +86,15 @@ addopts = [
 ]
 
 [tool.ruff]
-line-length = 88
+line-length = 79
 target-version = "py39"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "N", "UP", "B", "D"]
+select = ["E", "W", "F", "I", "N", "UP", "B", "D"]
 ignore = ["N999"]
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 72
 
 [tool.ruff.lint.pydocstyle]
 convention = "numpy"

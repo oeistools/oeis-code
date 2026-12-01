@@ -4,8 +4,9 @@
 """
 Tests for the pure-Python backend and explicit python-backend paths.
 
-These tests exercise branches that are skipped when PARI/GP is available,
-boosting coverage for backends/python.py and the sequence modules.
+These tests exercise branches that are skipped when PARI/GP is
+available, boosting coverage for backends/python.py and the sequence
+modules.
 """
 
 import pytest
@@ -17,9 +18,9 @@ from oeis_code.sequences.A000201 import sequence as a000201_seq
 from oeis_code.sequences.A066096 import sequence as a066096_seq
 from oeis_code.sequences.A109261 import sequence as a109261_seq
 
-# ---------------------------------------------------------------------------
+# ----------------------------------------------------------------------
 # backends/python.py — n_th_prime, fibonacci
-# ---------------------------------------------------------------------------
+# ----------------------------------------------------------------------
 
 
 def test_py_backend_prime_first():
@@ -42,9 +43,9 @@ def test_py_backend_fibonacci_ten():
     assert py_backend.fibonacci(10) == 55
 
 
-# ---------------------------------------------------------------------------
+# ----------------------------------------------------------------------
 # Explicit backend="python" paths on every sequence
-# ---------------------------------------------------------------------------
+# ----------------------------------------------------------------------
 
 
 def test_a000040_python_backend():
@@ -88,13 +89,13 @@ def test_a109261_python_backend():
     assert get("A109261", 3, backend="python") == 5
 
 
-# ---------------------------------------------------------------------------
+# ----------------------------------------------------------------------
 # A000120 — bin() fallback for Python < 3.10 (no bit_count attribute)
-# ---------------------------------------------------------------------------
+# ----------------------------------------------------------------------
 
 
 def test_a000120_bin_fallback(monkeypatch):
-    """Force the bin()-based path for environments without int.bit_count."""
+    """Force the bin() path, as when int.bit_count is missing."""
 
     class _NoBC(int):
         """int subclass without bit_count, simulating Python < 3.10."""
@@ -102,7 +103,7 @@ def test_a000120_bin_fallback(monkeypatch):
     original_seq = a000120_seq.__wrapped__  # unwrap lru_cache
 
     def patched_seq(n: int, backend: str = "python") -> int:
-        """Call the unwrapped A000120 sequence with a non-bit_count integer."""
+        """Call the unwrapped A000120 with an int without bit_count."""
         # Delegate to original but swap n for a _NoBC instance
         n_no_bc = _NoBC(n)
         return original_seq(n_no_bc, backend)
@@ -112,9 +113,9 @@ def test_a000120_bin_fallback(monkeypatch):
     assert patched_seq(0) == 0
 
 
-# ---------------------------------------------------------------------------
+# ----------------------------------------------------------------------
 # A066096 — phi-based floor (python path)
-# ---------------------------------------------------------------------------
+# ----------------------------------------------------------------------
 
 
 def test_a066096_extended_python():
@@ -123,9 +124,9 @@ def test_a066096_extended_python():
         assert a066096_seq(n, backend="python") == val
 
 
-# ---------------------------------------------------------------------------
+# ----------------------------------------------------------------------
 # A109261 — invalid input (python path)
-# ---------------------------------------------------------------------------
+# ----------------------------------------------------------------------
 
 
 def test_a000201_raises_on_zero():

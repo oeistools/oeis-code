@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Enrique Pérez Herrero
 
-"""Pure-Python backend: computes sequence terms without external libraries."""
+"""Pure-Python backend: sequence terms without external libraries."""
 
 from ..utils.math import fibonacci_term, is_prime
 

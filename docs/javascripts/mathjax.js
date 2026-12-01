@@ -1,4 +1,7 @@
-// MathJax 3 configuration for pymdownx.arithmatex (generic mode), as in the Material for MkDocs docs.
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Enrique Pérez Herrero
+// MathJax 3 configuration for pymdownx.arithmatex (generic mode),
+// as in the Material for MkDocs documentation.
 window.MathJax = {
   tex: {
     inlineMath: [["\\(", "\\)"]],

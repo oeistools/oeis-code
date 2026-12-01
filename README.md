@@ -1,12 +1,10 @@
 # oeis-code
 
+[![PyPI](https://img.shields.io/pypi/v/oeis-code?label=PyPI)](https://pypi.org/project/oeis-code/)
 [![CI](https://github.com/oeistools/oeis-code/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/oeistools/oeis-code/actions/workflows/tests.yml?query=branch%3Amain)
-[![codecov](https://codecov.io/gh/oeistools/oeis-code/graph/badge.svg)](https://codecov.io/gh/oeistools/oeis-code)
-[![PyPI version](https://img.shields.io/pypi/v/oeis-code.svg)](https://pypi.org/project/oeis-code/)
-[![Python versions](https://img.shields.io/pypi/pyversions/oeis-code.svg?logo=python&logoColor=white)](https://pypi.org/project/oeis-code/)
-[![Package format](https://img.shields.io/pypi/format/oeis-code.svg?logo=pypi&logoColor=white)](https://pypi.org/project/oeis-code/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue?logo=readthedocs&logoColor=white)](https://oeistools.github.io/oeis-code/)
+[![Python](https://img.shields.io/pypi/pyversions/oeis-code)](https://pypi.org/project/oeis-code/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/oeistools/oeis-code/blob/main/LICENSE)
+[![Documentation](https://img.shields.io/badge/docs-MkDocs-blue)](https://oeistools.github.io/oeis-code/)
 
 Mini OEIS in Python with PARI/GP support.
 

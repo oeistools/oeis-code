@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Enrique Pérez Herrero
 
-"""PARI/GP backend: computes terms through cypari2 when it can be imported."""
+"""PARI/GP backend: terms through cypari2 when it can be imported."""
 
 try:
     from cypari2 import Pari  # type: ignore
@@ -18,8 +18,10 @@ def _check_available() -> None:
     if not AVAILABLE:
         raise ImportError(
             "The PARI/GP backend is not available. "
-            "Please install 'cypari2' (pip install cypari2). "
-            "Note: This may require PARI/GP development headers (e.g., libpari-dev)."
+            "Please install 'cypari2' (pip install cypari2). "(
+                "Note: This may require PARI/GP development headers (e.g., "
+                "libpari-dev)."
+            )
         )
 
 

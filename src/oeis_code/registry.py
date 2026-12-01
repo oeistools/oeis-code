@@ -8,9 +8,11 @@ from typing import Any, Callable
 registry: dict[str, Callable[..., Any]] = {}
 
 
-def register(seq_id: str) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
+def register(
+    seq_id: str,
+) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
     """
-    Return a decorator that registers a sequence function under ``seq_id``.
+    Return a decorator that registers a sequence under ``seq_id``.
 
     Parameters
     ----------
@@ -20,12 +22,12 @@ def register(seq_id: str) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
     Returns
     -------
     Callable[[Callable[..., Any]], Callable[..., Any]]
-        The decorator, which stores the decorated function in ``registry``
-        and returns it unchanged.
+        The decorator, which stores the decorated function in
+        ``registry`` and returns it unchanged.
     """
 
     def decorator(func: Callable[..., Any]) -> Callable[..., Any]:
-        """Store ``func`` in the registry under ``seq_id`` and return it."""
+        """Register ``func`` under ``seq_id`` and return it."""
         registry[seq_id] = func
         return func
 

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Enrique Pérez Herrero
 
-"""Public entry point: ``get`` dispatches a request to a registered sequence."""
+"""Public entry point: ``get`` asks a registered sequence."""
 
 from typing import Any, Literal
 
