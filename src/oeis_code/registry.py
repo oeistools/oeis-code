@@ -3,7 +3,8 @@
 
 """Registry mapping OEIS identifiers to their sequence functions."""
 
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 registry: dict[str, Callable[..., Any]] = {}
 

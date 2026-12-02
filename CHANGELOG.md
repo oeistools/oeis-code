@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- **INCOMPATIBLE:** Python 3.9 is no longer supported; oeis-code needs
+  Python 3.10 or later. 3.9 reached its end of life in October 2025, and
+  CI can no longer install it. CI now tests Python 3.10 to 3.14.
+
 ### Changed
 
 - The README shows five badges (PyPI, CI, Python, licence,
