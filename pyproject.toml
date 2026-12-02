@@ -36,7 +36,12 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-pari = ["cypari2>=2.1.4,<2.2"]
+# cypari2 2.2.x has wheels for Python 3.12 and later; before 3.12 the
+# older 2.1 line is kept (it builds with Cython < 3, see the CI).
+pari = [
+    "cypari2>=2.1.4,<2.2; python_version < '3.12'",
+    "cypari2>=2.2.3; python_version >= '3.12'",
+]
 test = [
     "pytest>=7",
     "pytest-cov>=4"

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The `pari` extra installs cypari2 2.2.3 or later on Python 3.12 and
+  later (it was held below 2.2, which has no wheels for 3.13 and 3.14);
+  Python 3.10 and 3.11 keep cypari2 2.1.
+
 ### Removed
 
 - **INCOMPATIBLE:** Python 3.9 is no longer supported; oeis-code needs
