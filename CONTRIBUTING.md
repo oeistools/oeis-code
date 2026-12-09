@@ -50,6 +50,8 @@ def sequence(n: int, backend: Literal["python", "pari"] = "python") -> int:
     """
     Get the n-th term of A012345.
     """
+    if n < 0:  # use the offset of the sequence in the OEIS
+        raise ValueError("n must be >= 0")
     return ...  # your implementation here
 ```
 

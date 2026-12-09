@@ -23,6 +23,8 @@ def sequence(n: int, backend: Literal["python", "pari"] = "python") -> int:
 
     A000040: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, ...
     """
+    if n < 1:
+        raise ValueError("n must be >= 1")
     if backend == "pari" and pari_backend.AVAILABLE:
         return pari_backend.prime(n)
     return py_backend.n_th_prime(n)

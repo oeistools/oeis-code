@@ -23,6 +23,8 @@ def sequence(n: int, backend: Literal["python", "pari"] = "python") -> int:
 
     A000045: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, ...
     """
+    if n < 0:
+        raise ValueError("n must be >= 0")
     if backend == "pari" and pari_backend.AVAILABLE:
         return pari_backend.fibonacci(n)
     return py_backend.fibonacci(n)

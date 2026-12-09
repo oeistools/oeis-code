@@ -18,10 +18,9 @@ def _check_available() -> None:
     if not AVAILABLE:
         raise ImportError(
             "The PARI/GP backend is not available. "
-            "Please install 'cypari2' (pip install cypari2). "(
-                "Note: This may require PARI/GP development headers (e.g., "
-                "libpari-dev)."
-            )
+            "Please install 'cypari2' (pip install cypari2). "
+            "Note: This may require PARI/GP development headers (e.g., "
+            "libpari-dev)."
         )
 
 

@@ -40,11 +40,6 @@ def get(seq_id: str, n: int, backend: BackendType = "auto") -> Any:
     func = registry[seq_id]
 
     if backend == "auto":
-        try:
-            if pari_backend.AVAILABLE:
-                return func(n, backend="pari")
-        except Exception:
-            pass
-        return func(n, backend="python")
+        backend = "pari" if pari_backend.AVAILABLE else "python"
 
     return func(n, backend=backend)

@@ -8,7 +8,7 @@ https://oeis.org/A066096
 """
 
 from functools import lru_cache
-from math import floor, sqrt
+from math import isqrt
 from typing import Literal
 
 from ..backends import pari as pari_backend
@@ -23,8 +23,11 @@ def sequence(n: int, backend: Literal["python", "pari"] = "python") -> int:
 
     a(n) = floor(n * phi).
     """
+    if n < 0:
+        raise ValueError("n must be >= 0")
     if backend == "pari" and pari_backend.AVAILABLE:
         return int(pari_backend.pari(f"({n} + sqrtint(5*{n}^2)) \\ 2"))
 
-    phi = (1 + sqrt(5)) / 2
-    return floor(n * phi)
+    # Exact: floor(n*phi) = (n + isqrt(5*n^2)) // 2; a float phi is
+    # wrong from n ~ 10^15 on.
+    return (n + isqrt(5 * n * n)) // 2
