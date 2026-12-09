@@ -52,6 +52,16 @@ get("A000045", 10)  # Returns 55
 - Implement the `sequence(n)` function
 - See [CONTRIBUTING.md](CONTRIBUTING.md) for full guidance
 
+## Development
+
+```bash
+make setup   # uv environment with the pari and dev extras
+make check   # ruff, common checks and pytest
+make docs    # MkDocs site in site/
+```
+
+`make help` lists every target.
+
 ## Releases
 
 See [CHANGELOG.md](CHANGELOG.md) for a full list of changes.

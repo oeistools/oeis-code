@@ -157,3 +157,7 @@ draft/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# --- project
+# Copier answers: they hold the local path of the template
+.copier-answers.yml
