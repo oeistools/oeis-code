@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A `Makefile` from the project template (`make help`, `setup`,
   `format`, `lint`, `test`, `check`, `docs`, `build`, `clean`,
   `release`) and `uv.lock`.
+- REUSE 3.3 compliance: `LICENSES/`, `REUSE.toml` for the files that
+  cannot carry a header, and `reuse lint` in `make lint` and in CI.
 - Tests for indices below the OEIS offset, large-index exactness and
   the missing-PARI message (`tests/test_edge_cases.py`).
 
